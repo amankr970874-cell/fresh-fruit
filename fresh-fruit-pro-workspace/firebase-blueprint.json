@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated customer profile stored at /users/{userId}",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "provider": { "type": "string", "enum": ["phone", "google", "password"] },
+        "fcmToken": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "provider", "createdAt", "lastLogin"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Role-based admin marker document at /admins/{userId}",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "active", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Fruit category catalog document at /categories/{categoryId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "name", "sortOrder", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Fruit product document at /products/{productId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pricePerKg": { "type": "number" },
+        "originalPricePerKg": { "type": "number" },
+        "stockKg": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "origin": { "type": "string", "maxLength": 120 },
+        "harvestNote": { "type": "string", "maxLength": 120 },
+        "nutritionHighlight": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "isFeatured": { "type": "boolean" },
+        "isOffer": { "type": "boolean" },
+        "offerLabel": { "type": "string", "maxLength": 40 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "pricePerKg", "stockKg", "imageUrl", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "User cart line item stored at /cart/{userId}/items/{productId}",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "pricePerKg": { "type": "number" },
+        "quantityKg": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "name", "pricePerKg", "quantityKg", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved user delivery address stored at /addresses/{addressId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "enum": ["Home", "Work", "Other"] },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "street": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "postalCode": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "isDefault": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "label", "recipientName", "phone", "street", "city", "postalCode", "isDefault", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order stored at /orders/{orderId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Placed", "Packing", "Out for Delivery", "Delivered", "Cancelled"] },
+        "paymentMethod": { "type": "string", "enum": ["Card / UPI", "Cash on Delivery"] },
+        "estimatedDelivery": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "customerName", "customerPhone", "subtotal", "deliveryFee", "discount", "total", "status", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified product review stored at /reviews/{reviewId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userId", "authorName", "rating", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional banner stored at /banners/{bannerId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "promoCode": { "type": "string", "maxLength": 32 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["id", "title", "imageUrl", "active", "sortOrder"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profiles and FCM tokens"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Role-based admin registry checked by Firestore rules"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public fruit category catalog"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public fruit inventory catalog"
+    },
+    "/cart/{userId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Per-user cart items persisted in Firestore"
+    },
+    "/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "User-owned saved delivery addresses"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and real-time delivery status"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews by authenticated buyers"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Seasonal promotional orchard banners"
+    }
+  }
+}
